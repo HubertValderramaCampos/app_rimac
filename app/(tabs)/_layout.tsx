@@ -21,22 +21,59 @@ export default function TabLayout() {
           paddingTop: 8,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
+          fontSize: 11,
           fontWeight: '600',
         },
       }}>
       <Tabs.Screen
+        name="savings"
+        options={{
+          title: 'Ahorro',
+          tabBarIcon: ({ color }) => <IconSymbol size={24} name="banknote.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="medicamentos"
+        options={{
+          title: 'Medicinas',
+          tabBarIcon: ({ color }) => <IconSymbol size={24} name="cross.case.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="movilidad"
+        options={{
+          title: 'Movilidad',
+          tabBarIcon: ({ color }) => <IconSymbol size={24} name="car.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="goals"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
         name="index"
         options={{
-          title: 'Inicio',
-          tabBarIcon: ({ color }) => <IconSymbol size={24} name="house.fill" color={color} />,
+          href: null,
         }}
       />
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Servicios',
-          tabBarIcon: ({ color }) => <IconSymbol size={24} name="square.grid.2x2.fill" color={color} />,
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="home"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="services"
+        options={{
+          href: null,
         }}
       />
     </Tabs>

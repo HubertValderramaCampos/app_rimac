@@ -1,15 +1,23 @@
 /**
- * Paleta de colores institucional - Rimac APP
- * Colores oficiales de la identidad corporativa
+ * Paleta de colores - Rimac Ahorro APP
+ * Colores optimizados para aplicación de ahorro
  */
 
 export const Colors = {
-  // Colores principales institucionales
-  primary: '#f7052d',      // Rojo institucional principal
-  secondary: '#fd5a07',    // Naranja complementario
-  accent: '#f93517',       // Rojo brillante para acentos
-  tertiary: '#fc9506',     // Dorado para elementos destacados
-  background: '#ffeff0',   // Fondo claro institucional
+  // Colores principales Rimac
+  primary: '#f7052d',      // Rojo Rimac institucional
+  secondary: '#fd5a07',    // Naranja para metas
+  accent: '#f93517',       // Rojo brillante para alertas
+  tertiary: '#fc9506',     // Dorado para logros
+  background: '#F8F9FA',   // Fondo claro neutral
+
+  // Colores específicos de ahorro
+  piggyPink: '#FF69B4',    // Rosa chanchito
+  piggyDark: '#FF1493',    // Rosa oscuro chanchito
+  savings: '#4CAF50',      // Verde ahorro
+  savingsDark: '#388E3C',  // Verde oscuro ahorro
+  gold: '#FFD700',         // Dorado monedas
+  coin: '#FFA500',         // Naranja monedas
 
   // Escala de grises profesional
   white: '#FFFFFF',
