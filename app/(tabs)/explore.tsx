@@ -1,112 +1,201 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Card } from '@/components/Card';
+import { Colors } from '@/constants/Colors';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
-
-export default function TabTwoScreen() {
+export default function ServicesScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Servicios Médicos</Text>
+        <Text style={styles.headerSubtitle}>Accede a todos nuestros servicios de salud</Text>
+      </View>
+
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Atención Médica</Text>
+          <ServiceCard
+            icon="🏥"
+            title="Consulta Médica"
+            description="Agenda una cita con nuestros especialistas"
+            color={Colors.primary}
+          />
+          <ServiceCard
+            icon="📱"
+            title="Telemedicina"
+            description="Consultas virtuales con médicos certificados"
+            color={Colors.secondary}
+          />
+          <ServiceCard
+            icon="🚑"
+            title="Urgencias 24/7"
+            description="Atención de emergencia las 24 horas"
+            color={Colors.accent}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Laboratorio y Diagnóstico</Text>
+          <ServiceCard
+            icon="🔬"
+            title="Análisis Clínicos"
+            description="Exámenes de laboratorio completos"
+            color={Colors.tertiary}
+          />
+          <ServiceCard
+            icon="📊"
+            title="Imagenología"
+            description="Rayos X, ecografías y tomografías"
+            color={Colors.primary}
+          />
+          <ServiceCard
+            icon="🩺"
+            title="Electrocardiograma"
+            description="Estudios cardiovasculares"
+            color={Colors.secondary}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Farmacia y Tratamiento</Text>
+          <ServiceCard
+            icon="💊"
+            title="Farmacia"
+            description="Compra tus medicamentos con descuento"
+            color={Colors.accent}
+          />
+          <ServiceCard
+            icon="📋"
+            title="Recetas Digitales"
+            description="Accede a tus recetas en línea"
+            color={Colors.tertiary}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Programas de Salud</Text>
+          <ServiceCard
+            icon="❤️"
+            title="Chequeo Preventivo"
+            description="Evaluaciones médicas anuales"
+            color={Colors.primary}
+          />
+          <ServiceCard
+            icon="🧘"
+            title="Bienestar"
+            description="Programas de nutrición y ejercicio"
+            color={Colors.secondary}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
+interface ServiceCardProps {
+  icon: string;
+  title: string;
+  description: string;
+  color: string;
+}
+
+const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, color }) => (
+  <TouchableOpacity>
+    <Card style={styles.serviceCard}>
+      <View style={[styles.iconContainer, { backgroundColor: color }]}>
+        <Text style={styles.icon}>{icon}</Text>
+      </View>
+      <View style={styles.serviceContent}>
+        <Text style={styles.serviceTitle}>{title}</Text>
+        <Text style={styles.serviceDescription}>{description}</Text>
+      </View>
+      <Text style={styles.arrow}>›</Text>
+    </Card>
+  </TouchableOpacity>
+);
+
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
   },
-  titleContainer: {
+
+  header: {
+    backgroundColor: Colors.primary,
+    padding: 24,
+    paddingTop: 16,
+  },
+
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: Colors.white,
+    marginBottom: 8,
+  },
+
+  headerSubtitle: {
+    fontSize: 14,
+    color: Colors.white,
+    opacity: 0.9,
+  },
+
+  content: {
+    flex: 1,
+    padding: 20,
+  },
+
+  section: {
+    marginBottom: 32,
+  },
+
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: Colors.text.primary,
+    marginBottom: 16,
+  },
+
+  serviceCard: {
     flexDirection: 'row',
-    gap: 8,
+    alignItems: 'center',
+    marginBottom: 12,
+    padding: 16,
+  },
+
+  iconContainer: {
+    width: 56,
+    height: 56,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+
+  icon: {
+    fontSize: 28,
+  },
+
+  serviceContent: {
+    flex: 1,
+  },
+
+  serviceTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.text.primary,
+    marginBottom: 4,
+  },
+
+  serviceDescription: {
+    fontSize: 14,
+    color: Colors.text.secondary,
+    lineHeight: 20,
+  },
+
+  arrow: {
+    fontSize: 28,
+    color: Colors.gray300,
+    fontWeight: '300',
   },
 });

@@ -1,98 +1,375 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Card } from '@/components/Card';
+import { Badge } from '@/components/Badge';
+import { Button } from '@/components/Button';
+import { Colors } from '@/constants/Colors';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <View>
+          <Text style={styles.greeting}>Bienvenido</Text>
+          <Text style={styles.userName}>Juan Pérez</Text>
+        </View>
+        <TouchableOpacity style={styles.notificationButton}>
+          <Text style={styles.notificationIcon}>🔔</Text>
+          <View style={styles.notificationDot} />
+        </TouchableOpacity>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        {/* Tarjeta de seguro */}
+        <Card style={styles.insuranceCard}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardTitle}>Mi Seguro</Text>
+            <Badge text="Activo" variant="success" />
+          </View>
+          <View style={styles.insuranceInfo}>
+            <View style={styles.insuranceItem}>
+              <Text style={styles.insuranceLabel}>Plan</Text>
+              <Text style={styles.insuranceValue}>Plan Salud Plus</Text>
+            </View>
+            <View style={styles.insuranceItem}>
+              <Text style={styles.insuranceLabel}>Póliza</Text>
+              <Text style={styles.insuranceValue}>PS-2024-001234</Text>
+            </View>
+            <View style={styles.insuranceItem}>
+              <Text style={styles.insuranceLabel}>Vigencia</Text>
+              <Text style={styles.insuranceValue}>Hasta 31/12/2024</Text>
+            </View>
+          </View>
+        </Card>
+
+        {/* Próxima cita */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Próxima Cita</Text>
+          <Card>
+            <View style={styles.appointmentHeader}>
+              <View style={styles.dateBox}>
+                <Text style={styles.dateDay}>15</Text>
+                <Text style={styles.dateMonth}>ENE</Text>
+              </View>
+              <View style={styles.appointmentInfo}>
+                <Text style={styles.appointmentTitle}>Dr. María González</Text>
+                <Text style={styles.appointmentSpecialty}>Cardiología</Text>
+                <Text style={styles.appointmentTime}>⏰ 10:00 AM</Text>
+              </View>
+              <Badge text="Confirmada" variant="info" />
+            </View>
+            <View style={styles.appointmentActions}>
+              <Button
+                title="Ver Detalles"
+                onPress={() => {}}
+                variant="outline"
+                size="small"
+                style={styles.actionButton}
+              />
+              <Button
+                title="Reprogramar"
+                onPress={() => {}}
+                variant="primary"
+                size="small"
+                style={styles.actionButton}
+              />
+            </View>
+          </Card>
+        </View>
+
+        {/* Accesos rápidos */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Accesos Rápidos</Text>
+          <View style={styles.quickActions}>
+            <QuickActionCard
+              icon="📅"
+              title="Agendar Cita"
+              color={Colors.primary}
+            />
+            <QuickActionCard
+              icon="📋"
+              title="Historial"
+              color={Colors.secondary}
+            />
+            <QuickActionCard
+              icon="💊"
+              title="Recetas"
+              color={Colors.accent}
+            />
+            <QuickActionCard
+              icon="📱"
+              title="Telemedicina"
+              color={Colors.tertiary}
+            />
+          </View>
+        </View>
+
+        {/* Recordatorios */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Recordatorios</Text>
+          <Card>
+            <View style={styles.reminderItem}>
+              <Text style={styles.reminderIcon}>💊</Text>
+              <View style={styles.reminderContent}>
+                <Text style={styles.reminderTitle}>Tomar medicamento</Text>
+                <Text style={styles.reminderTime}>Hoy, 2:00 PM - Ibuprofeno 400mg</Text>
+              </View>
+            </View>
+          </Card>
+          <Card>
+            <View style={styles.reminderItem}>
+              <Text style={styles.reminderIcon}>🩺</Text>
+              <View style={styles.reminderContent}>
+                <Text style={styles.reminderTitle}>Chequeo médico anual</Text>
+                <Text style={styles.reminderTime}>En 15 días</Text>
+              </View>
+            </View>
+          </Card>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
+interface QuickActionCardProps {
+  icon: string;
+  title: string;
+  color: string;
+}
+
+const QuickActionCard: React.FC<QuickActionCardProps> = ({ icon, title, color }) => (
+  <TouchableOpacity style={styles.quickActionCard}>
+    <View style={[styles.quickActionIcon, { backgroundColor: color }]}>
+      <Text style={styles.quickActionEmoji}>{icon}</Text>
+    </View>
+    <Text style={styles.quickActionTitle}>{title}</Text>
+  </TouchableOpacity>
+);
+
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 20,
+    backgroundColor: Colors.white,
+  },
+
+  greeting: {
+    fontSize: 14,
+    color: Colors.text.secondary,
+  },
+
+  userName: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: Colors.text.primary,
+    marginTop: 2,
+  },
+
+  notificationButton: {
+    position: 'relative',
+    padding: 8,
+  },
+
+  notificationIcon: {
+    fontSize: 24,
+  },
+
+  notificationDot: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: Colors.error,
+    borderWidth: 2,
+    borderColor: Colors.white,
+  },
+
+  content: {
+    flex: 1,
+    padding: 20,
+  },
+
+  insuranceCard: {
+    backgroundColor: Colors.primary,
+    marginBottom: 24,
+  },
+
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: Colors.white,
+  },
+
+  insuranceInfo: {
+    gap: 12,
+  },
+
+  insuranceItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  insuranceLabel: {
+    fontSize: 14,
+    color: Colors.white,
+    opacity: 0.9,
+  },
+
+  insuranceValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.white,
+  },
+
+  section: {
+    marginBottom: 24,
+  },
+
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: Colors.text.primary,
+    marginBottom: 12,
+  },
+
+  appointmentHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 16,
+    marginBottom: 16,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  dateBox: {
+    backgroundColor: Colors.primary,
+    borderRadius: 12,
+    padding: 12,
+    alignItems: 'center',
+    minWidth: 60,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  dateDay: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: Colors.white,
+  },
+
+  dateMonth: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Colors.white,
+  },
+
+  appointmentInfo: {
+    flex: 1,
+  },
+
+  appointmentTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.text.primary,
+    marginBottom: 4,
+  },
+
+  appointmentSpecialty: {
+    fontSize: 14,
+    color: Colors.text.secondary,
+    marginBottom: 4,
+  },
+
+  appointmentTime: {
+    fontSize: 14,
+    color: Colors.text.secondary,
+  },
+
+  appointmentActions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+
+  actionButton: {
+    flex: 1,
+  },
+
+  quickActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+
+  quickActionCard: {
+    flex: 1,
+    minWidth: '45%',
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 16,
+    alignItems: 'center',
+    shadowColor: Colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+
+  quickActionIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+
+  quickActionEmoji: {
+    fontSize: 28,
+  },
+
+  quickActionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.text.primary,
+    textAlign: 'center',
+  },
+
+  reminderItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+
+  reminderIcon: {
+    fontSize: 32,
+  },
+
+  reminderContent: {
+    flex: 1,
+  },
+
+  reminderTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.text.primary,
+    marginBottom: 4,
+  },
+
+  reminderTime: {
+    fontSize: 14,
+    color: Colors.text.secondary,
   },
 });
