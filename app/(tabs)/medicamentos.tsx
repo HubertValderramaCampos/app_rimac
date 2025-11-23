@@ -39,7 +39,7 @@ export default function MedicamentosScreen() {
     setResultados([]);
 
     try {
-      const apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
+      const apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://100.29.221.99:8000/';
       const response = await fetch(`${apiUrl}/api/v1/medicines/search`, {
         method: 'POST',
         headers: {
